@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Tienda de Autos</title>
+<style>
+  :root{--bg:#0f1220;--card:#171b2e;--muted:#9aa3b2;--text:#e6e9ef;--accent:#5eead4;--accent-2:#60a5fa;--border:#242a3f}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial;background:#0f1220;color:var(--text)}
+  header{padding:28px 20px;border-bottom:1px solid var(--border);position:sticky;top:0;background:#0f1220d9;backdrop-filter:blur(6px);z-index:5}
+  .wrap{max-width:1100px;margin:0 auto} h1{margin:0 0 6px} .sub{color:var(--muted);font-size:14px}
+  .filters{display:grid;grid-template-columns:1.2fr 1fr 1fr .8fr .8fr .6fr;gap:10px;margin:18px 0 6px}
+  .filters input,.filters select,.filters button{width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:#101427;color:var(--text)}
+  .filters button{background:linear-gradient(90deg,var(--accent-2),var(--accent));color:#0b0e1a;font-weight:700;border:none;cursor:pointer}
+  .meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px;margin:8px 0 0}
+  main{padding:28px 20px} .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)} .filters{grid-template-columns:1fr 1fr 1fr}}
+  @media (max-width:600px){.grid{grid-template-columns:1fr} .filters{grid-template-columns:1fr 1fr}}
+  .card{border:1px solid var(--border);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#12162a,#11162b);box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;flex-direction:column}
+  .thumb{aspect-ratio:16/9;background:#0c0f1f;display:grid;place-items:center;position:relative}
+  .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.12))}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .content{padding:14px 14px 12px} .title{display:flex;gap:8px;align-items:center;justify-content:space-between}
+  .title h3{margin:0;font-size:18px} .chip{font-size:12px;color:#0b0e1a;background:var(--accent);padding:4px 8px;border-radius:999px;font-weight:700}
+  .muted{color:var(--muted);font-size:13px;margin:6px 0 10px} .badge{border:1px solid var(--border);padding:4px 8px;border-radius:999px;font-size:12px;color:#cdd4e5}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px} .empty{border:1px dashed var(--border);padding:28px;border-radius:16px;text-align:center;color:var(--muted)}
+  footer{padding:18px 20px;color:var(--muted);border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>🚗 Tienda de Autos</h1>
+    <div class="sub">Busca por <strong>marca</strong> o <strong>modelo</strong> y filtra por <strong>precio</strong>.</div>
+    <div class="filters" role="search">
+      <input id="q" type="search" placeholder="Buscar: marca o modelo (ej. Toyota, Civic)">
+      <select id="brand"><option value="">Todas las marcas</option></select>
+      <select id="model"><option value="">Todos los modelos</option></select>
+      <input id="min" type="number" min="0" step="1000" placeholder="Precio mín.">
+      <input id="max" type="number" min="0" step="1000" placeholder="Precio máx.">
+      <button id="apply">Filtrar</button>
+    </div>
+    <div class="meta">
+      <div id="count">0 resultados</div>
+      <button id="clear" style="background:none;border:1px solid var(--border);padding:6px 10px;border-radius:10px;color:var(--muted);cursor:pointer">Limpiar filtros</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="results" class="grid" aria-live="polite"></section>
+  <div id="empty" class="empty" style="display:none">Sin resultados. Ajusta la búsqueda o el rango de precios.</div>
+</main>
+
+<footer class="wrap">Redacción clara • Filtros descriptivos • Resultados legibles</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
